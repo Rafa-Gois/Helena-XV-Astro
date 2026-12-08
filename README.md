@@ -2,7 +2,7 @@
 
 Site da festa de 15 anos da Helena — sexta-feira, **12 de fevereiro de 2027, às 21h**, no Buffet Espaço Paulista (Rua Rosa das Neves, 8, Tatuapé, São Paulo). Traje social completo. Tema visual Victoria's Secret (rosa, listras, glam).
 
-A página é estática. O único pedaço dinâmico é o mural de recados, num endpoint da própria Netlify (sem banco pago).
+A página é 100% estática, servida como assets do Cloudflare Workers — sem servidor e sem banco de dados. O mural de recados guarda as mensagens apenas no navegador de cada convidado.
 
 ## Como rodar
 
@@ -70,63 +70,31 @@ Os textos alternativos das fotos estão em [`src/data/fotos.ts`](src/data/fotos.
 
 ## Mural de recados
 
-O formulário fica na página. O adaptador ativo é `festa.mural.adapter` em `src/data/festa.ts`.
+Sem servidor e sem banco de dados: o formulário valida o recado no navegador e grava no `localStorage` daquele aparelho (chave `helena15_mural_v1`).
 
-### Netlify (padrão, sem custo extra)
+Cada convidado só vê o que escreveu naquele navegador — **não é um mural compartilhado** entre convidados. Serve para demonstrar o formulário; compartilhar recados exigiria um armazenamento externo (Cloudflare KV/D1, Supabase etc.), que ficou de fora por decisão do projeto.
 
-`adapter: "netlify"`. O navegador fala com `GET` e `POST /api/mural`.
+Validação básica, feita na hora do envio:
 
-- Na Netlify, os recados ficam no **Netlify Blobs** (incluso na hospedagem; não precisa criar banco nem conta em outro serviço).
-- No `npm run dev`, o adaptador sobe um Blobs local. O endpoint usa o mesmo código da produção, e os recados ficam em `.netlify/` (não vão para o git). Dá para testar o mural sem publicar.
-- Se o endpoint rodar sem o ambiente da Netlify, ele grava em `.data/recados.json`, também fora do git.
-
-Moderação básica, feita no endpoint:
-
-- campo escondido (honeypot) — se vier preenchido, a mensagem é descartada;
+- campo escondido (honeypot) — se vier preenchido, o envio é ignorado;
 - espera mínima de cerca de 1 segundo depois que a página abre;
-- limite de tamanho (40 no nome, 400 na mensagem);
+- limite de tamanho (40 no nome, 400 na mensagem) e de linhas;
 - no máximo um link;
 - bloqueio de alguns termos óbvios de spam;
-- não aceita o mesmo nome + mensagem duas vezes;
-- limite por visitante: 1 recado a cada 20 segundos, 5 por hora, 12 por dia.
+- não aceita o mesmo nome + mensagem duas vezes.
 
-Para apagar um recado que tenha passado, defina `MURAL_MOD_TOKEN` (veja [`.env.example`](.env.example)) e use o `id` que aparece em `GET /api/mural`:
+Para ver uma demonstração com recados de exemplo (não são gravados): `http://localhost:4321/?demo=1`.
 
-```bash
-curl -X DELETE https://SEU-SITE/api/mural \
-  -H "content-type: application/json" \
-  -H "x-mod-token: $MURAL_MOD_TOKEN" \
-  -d '{"id":"UUID-DO-RECADO"}'
-```
+Não existe exclusão remota de recados — cada um fica apenas no navegador de quem escreveu.
 
-Sem o token, essa rota responde que a moderação não está configurada. O token nunca vai para o navegador.
+## Publicar no Cloudflare Workers
 
-### Supabase (opcional)
+O site é um worker só de assets estáticos: o [`wrangler.toml`](wrangler.toml) aponta para a pasta `dist/`, sem script de servidor e sem banco de dados. O [`public/_headers`](public/_headers) mantém o cache imutável das fontes e o download do `convite.ics`.
 
-Se preferir um banco próprio:
+1. `npm install` e `npm run build`;
+2. uma vez só, faça login: `npx wrangler login`;
+3. publique com `npm run deploy` (ou `npx wrangler deploy`).
 
-1. Crie um projeto grátis no Supabase e rode [`supabase/schema.sql`](supabase/schema.sql) no SQL Editor.
-2. Em `src/data/festa.ts`, mude `mural.adapter` para `"supabase"`.
-3. Copie `.env.example` para `.env` e preencha `PUBLIC_SUPABASE_URL` e `PUBLIC_SUPABASE_ANON_KEY`. Na Netlify, cadastre as mesmas variáveis. Não use a service role no site.
-4. A leitura pública só devolve recados com `aprovado = true`. Para segurar cada recado até alguém da família aprovar, troque o default da coluna para `false` (o comentário no SQL explica). Aprovar ou apagar é pelo painel do Supabase.
-
-A chave anon é pública por desenho; as regras da tabela é que limitam o que ela pode fazer. Mesmo assim ela fica só em variável de ambiente, nunca no código.
-
-### Só neste navegador
-
-`adapter: "local"` guarda no `localStorage`. Cada convidado só vê o que escreveu naquele aparelho. Serve para demonstrar o formulário, não para a festa.
-
-## Publicar na Netlify
-
-O repositório já vem com [`netlify.toml`](netlify.toml) e o adaptador `@astrojs/netlify`.
-
-1. Na Netlify: **Add new site → Import an existing project** e escolha este repositório.
-2. A Netlify lê o `netlify.toml`:
-   - comando: `npm run build`
-   - pasta publicada: `dist`
-   - Node 22
-3. O build gera o HTML estático e a função do `/api/mural`. Não é preciso configurar a função à mão.
-4. (Opcional) Em **Site configuration → Environment variables**, crie `MURAL_MOD_TOKEN` com uma frase longa. Se for usar Supabase, crie também `PUBLIC_SUPABASE_URL` e `PUBLIC_SUPABASE_ANON_KEY`.
-5. Publique. O mapa, o Google Agenda e o arquivo `convite.ics` (iPhone / Outlook) já saem no site.
+Pelo painel também dá: Workers & Pages → Create → conecte este repositório, com build command `npm run build` e deploy command `npx wrangler deploy`. O mapa, o Google Agenda e o arquivo `convite.ics` (iPhone / Outlook) já saem no site.
 
 Quando o domínio estiver definido, dá para colocar `site: "https://seu-dominio"` em `astro.config.mjs` para a imagem de compartilhamento (`og:image`) sair com URL absoluta. Sem isso, a meta usa o caminho da foto (`/_astro/...`), que os apps de mensagem resolvem a partir do domínio da página.

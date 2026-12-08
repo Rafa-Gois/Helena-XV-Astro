@@ -1,0 +1,6 @@
+/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/convite.ics
+  Content-Type: text/calendar; charset=utf-8
+  Content-Disposition: attachment; filename="helena-15-anos.ics"

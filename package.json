@@ -8,6 +8,7 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
+    "deploy": "wrangler deploy",
     "astro": "astro"
   },
   "engines": {
@@ -19,11 +20,10 @@
   },
   "license": "UNLICENSED",
   "dependencies": {
-    "@astrojs/netlify": "^8.2.14",
-    "@netlify/blobs": "^11.1.12",
     "astro": "^7.4.14"
   },
   "devDependencies": {
-    "typescript": "^5.9.3"
+    "typescript": "^5.9.3",
+    "wrangler": "^4.171.1"
   }
 }

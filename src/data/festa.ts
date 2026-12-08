@@ -2,8 +2,6 @@
  * Dados da festa. Troque aqui — data, local, traje, Pix e o mural.
  * As fotos ficam em src/assets/fotos/ (veja o README).
  */
-export type MuralAdapter = "netlify" | "supabase" | "local";
-
 export const festa = {
   nome: "Helena",
   idade: 15,
@@ -44,12 +42,10 @@ export const festa = {
   },
 
   /**
-   * "netlify"  — padrão. Grava no endpoint /api/mural (Netlify Blobs, sem custo extra).
-   * "supabase" — lê/grava direto no Supabase. Preencha o .env (veja o README).
-   * "local"    — só neste navegador (localStorage). Serve para testar sem servidor.
+   * Mural sem servidor: o recado fica só no navegador de quem escreveu
+   * (localStorage) e não é compartilhado entre convidados. Veja o README.
    */
   mural: {
-    adapter: "netlify" as MuralAdapter,
     maxNome: 40,
     maxMensagem: 400,
   },

@@ -12,7 +12,6 @@ const form = document.querySelector<HTMLFormElement>("#mural-form");
 const list = document.querySelector<HTMLElement>("#mural-list");
 const status = document.querySelector<HTMLElement>(".mural__status");
 if (form && list && status) {
-  const adapter = form.dataset.adapter || "netlify";
   const maxMsg = Number(form.dataset.maxMensagem || 400);
   const ta = form.querySelector<HTMLTextAreaElement>("[name=mensagem]");
   const count = form.querySelector<HTMLElement>(".count");
@@ -71,95 +70,36 @@ if (form && list && status) {
     }
   }
 
-  const supabaseEnv = () => {
-    const url = (import.meta.env.PUBLIC_SUPABASE_URL || "").replace(/\/$/, "");
-    const key = import.meta.env.PUBLIC_SUPABASE_ANON_KEY || "";
-    if (!url || !key) {
-      throw new Error("Configure PUBLIC_SUPABASE_URL e PUBLIC_SUPABASE_ANON_KEY.");
-    }
-    return { url, key };
-  };
-
   async function listar(): Promise<Item[]> {
-    if (adapter === "local") {
-      try {
-        return JSON.parse(localStorage.getItem("helena15_mural_v1") || "[]") as Item[];
-      } catch {
-        return [];
-      }
+    try {
+      return JSON.parse(localStorage.getItem("helena15_mural_v1") || "[]") as Item[];
+    } catch {
+      return [];
     }
-    if (adapter === "supabase") {
-      const { url, key } = supabaseEnv();
-      const r = await fetch(
-        `${url}/rest/v1/recados?select=id,nome,mensagem,criado_em&aprovado=eq.true&order=criado_em.desc&limit=500`,
-        { headers: { apikey: key, Authorization: `Bearer ${key}` } },
-      );
-      if (!r.ok) throw new Error("list");
-      return (await r.json()) as Item[];
-    }
-    const r = await fetch("/api/mural");
-    const data = (await r.json().catch(() => null)) as unknown;
-    if (!r.ok || !Array.isArray(data)) throw new Error("list");
-    return data as Item[];
   }
 
   async function enviar(nome: string, mensagem: string) {
-    if (adapter === "local") {
-      const all = await listar();
-      if (all.some((item) => mesmaMensagem(item, { nome, mensagem }))) {
-        throw new Error("Esse recado já está no mural.");
-      }
-      const item: Item = {
-        id: Date.now().toString(36),
-        nome,
-        mensagem,
-        criado_em: new Date().toISOString(),
-      };
-      all.unshift(item);
-      localStorage.setItem("helena15_mural_v1", JSON.stringify(all.slice(0, 500)));
-      return;
+    const all = await listar();
+    if (all.some((item) => mesmaMensagem(item, { nome, mensagem }))) {
+      throw new Error("Esse recado já está no mural.");
     }
-    if (adapter === "supabase") {
-      const { url, key } = supabaseEnv();
-      const r = await fetch(`${url}/rest/v1/recados`, {
-        method: "POST",
-        headers: {
-          apikey: key,
-          Authorization: `Bearer ${key}`,
-          "Content-Type": "application/json",
-          Prefer: "return=minimal",
-        },
-        body: JSON.stringify({ nome, mensagem }),
-      });
-      if (!r.ok) throw new Error("Não foi possível enviar agora. Tente de novo.");
-      return;
-    }
-    const r = await fetch("/api/mural", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        nome,
-        mensagem,
-        site: new FormData(form).get("site") || "",
-        ts: tsInput?.value || aberto,
-      }),
-    });
-    const data = (await r.json().catch(() => ({}))) as { ok?: boolean; error?: string };
-    if (!r.ok || data.ok === false) {
-      throw new Error(data.error || "Não foi possível enviar agora. Tente de novo.");
-    }
+    const item: Item = {
+      id: Date.now().toString(36),
+      nome,
+      mensagem,
+      criado_em: new Date().toISOString(),
+    };
+    all.unshift(item);
+    localStorage.setItem("helena15_mural_v1", JSON.stringify(all.slice(0, 500)));
   }
 
   async function desenhar() {
     try {
       const items = (await listar()).concat(demo);
       render(items);
-    } catch (err) {
+    } catch {
       render(demo);
-      status.textContent =
-        err instanceof Error && err.message.startsWith("Configure")
-          ? err.message
-          : "Não foi possível carregar o mural agora.";
+      status.textContent = "Não foi possível carregar o mural agora.";
     }
   }
 
