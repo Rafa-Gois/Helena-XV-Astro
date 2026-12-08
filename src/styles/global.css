@@ -195,6 +195,8 @@ section{position:relative;padding:96px 0}
 .footer{background:var(--ink);color:#fff;text-align:center;padding:56px 24px calc(48px + env(safe-area-inset-bottom));border-top:1px solid rgba(255,45,138,.15)}
 .footer__name{font-family:var(--script);font-size:3rem;line-height:1;color:var(--pink)}
 .footer__meta{margin-top:10px;font-size:.68rem;letter-spacing:.36em;text-transform:uppercase;color:rgba(255,255,255,.5)}
+.footer__credit{margin-top:22px;font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.35)}
+.footer__credit span{color:rgba(255,255,255,.65)}
 
 /* Lightbox */
 .lightbox{position:fixed;inset:0;z-index:60;background:rgba(13,10,12,.95);display:grid;place-items:center;padding:24px}
