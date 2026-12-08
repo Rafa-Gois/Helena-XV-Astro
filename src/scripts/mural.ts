@@ -31,7 +31,7 @@ if (form && list && status) {
         },
         {
           nome: "Bia",
-          mensagem: "Amigaaa, já tô contando os dias pra essa festa! 💖",
+          mensagem: "Amigaaa, já tô contando os dias pra essa festa!",
           criado_em: "2026-11-27T12:00:00Z",
           ex: true,
         },

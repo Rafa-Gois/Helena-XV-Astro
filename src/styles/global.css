@@ -182,8 +182,7 @@ section{position:relative;padding:96px 0}
 .msg:nth-child(3n+2){background:linear-gradient(160deg,var(--soft),#fbdce9)}
 .msg:nth-child(3n){background:linear-gradient(160deg,#2a1520,#160c12);color:#fff;border:1px solid rgba(255,45,138,.25)}
 .msg::before{content:"✦";position:absolute;top:16px;right:20px;font-size:.9rem;line-height:1;color:var(--gold)}
-.msg p{padding-right:18px}
-.msg p{font-family:var(--serif);font-size:1.12rem;line-height:1.45;white-space:pre-line}
+.msg p{padding-right:18px;font-family:var(--serif);font-size:1.12rem;line-height:1.45;white-space:pre-line}
 .msg footer{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-top:14px;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase}
 .msg footer b{font-weight:500;color:var(--hot)}
 .msg:nth-child(3n) footer b{color:var(--pink)}
@@ -230,9 +229,8 @@ section{position:relative;padding:96px 0}
   .g--tall{grid-row:span 4}
   .art__img img{object-position:50% 50%}
   .art__text{left:6%;right:auto;bottom:50%;transform:translateY(50%);text-align:left}
-  .art__script{padding-left:.6em}
+  .art__script{padding-left:.6em;font-size:min(6vw,6rem)}
   .art__outline{font-size:min(11vw,11rem)}
-  .art__script{font-size:min(6vw,6rem)}
   .mural__list{columns:3}
   .mural__form{padding:34px 32px}
   .hero__img img{object-position:50% 35%}
