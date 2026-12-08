@@ -2,8 +2,8 @@
 import { fotos } from "../data/fotos";
 import { otimizar } from "../lib/imagem";
 
-const mobile = await otimizar(fotos.faixa.src, [640, 960]);
-const larga = await otimizar(fotos.faixaLarga.src, [1280, 1920]);
+const mobile = await otimizar(fotos.faixa.src, [640, 960, 1440, 1920], 90);
+const larga = await otimizar(fotos.faixaLarga.src, [1280, 1920, 2560], 90);
 ---
 
 <section class="art" aria-label="Foto artística">
