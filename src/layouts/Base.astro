@@ -1,0 +1,38 @@
+---
+import "../styles/global.css";
+import { getImage } from "astro:assets";
+import { festa } from "../data/festa";
+import { fotos } from "../data/fotos";
+
+const og = await getImage({
+  src: fotos.capa.src,
+  width: fotos.capa.src.width,
+  format: "jpeg",
+  quality: 82,
+});
+---
+
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{festa.titulo}</title>
+    <meta name="description" content={festa.descricao} />
+    <meta name="theme-color" content={festa.temaCor} />
+    <meta property="og:title" content={festa.ogTitle} />
+    <meta property="og:description" content={festa.ogDescricao} />
+    <meta property="og:image" content={og.src} />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <link rel="preload" href="/fonts/bodoni.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/pinyon.woff2" as="font" type="font/woff2" crossorigin />
+    <slot name="head" />
+  </head>
+  <body>
+    <slot />
+    <script>
+      import "../scripts/reveal";
+    </script>
+  </body>
+</html>

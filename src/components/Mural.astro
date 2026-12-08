@@ -1,0 +1,40 @@
+---
+import { festa } from "../data/festa";
+---
+
+<section class="mural" id="mural">
+  <div class="tulle tulle--top tulle--dark" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="eyebrow eyebrow--pink">Mural de recados</p>
+      <h2 class="display">Deixe um <em>recado</em></h2>
+      <p class="lead">Escreva um carinho para a {festa.nome}. Ele aparece aqui no mural.</p>
+    </div>
+    <form
+      class="mural__form reveal"
+      id="mural-form"
+      novalidate
+      data-adapter={festa.mural.adapter}
+      data-max-nome={festa.mural.maxNome}
+      data-max-mensagem={festa.mural.maxMensagem}
+    >
+      <label>
+        <span>Seu nome</span>
+        <input name="nome" maxlength={festa.mural.maxNome} autocomplete="name" required placeholder="Como você quer assinar" />
+      </label>
+      <label>
+        <span>Sua mensagem</span>
+        <textarea name="mensagem" rows="4" maxlength={festa.mural.maxMensagem} required placeholder="Escreva seu recado..."></textarea>
+        <small class="count">0/{festa.mural.maxMensagem}</small>
+      </label>
+      <input class="hp" name="site" tabindex="-1" autocomplete="off" aria-hidden="true" />
+      <input type="hidden" name="ts" value="" />
+      <button class="btn btn--pink btn--block" type="submit">Enviar recado</button>
+      <p class="mural__status" role="status" aria-live="polite"></p>
+    </form>
+    <ul class="mural__list" id="mural-list" aria-live="polite"></ul>
+  </div>
+</section>
+<script>
+  import "../scripts/mural";
+</script>

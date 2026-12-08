@@ -1,0 +1,29 @@
+---
+import { fotos } from "../data/fotos";
+import { otimizar } from "../lib/imagem";
+
+const mobile = await otimizar(fotos.faixa.src, [640, 960]);
+const larga = await otimizar(fotos.faixaLarga.src, [1280, 1920]);
+---
+
+<section class="art" aria-label="Foto artística">
+  <picture class="art__img">
+    <source media="(min-width:760px)" srcset={larga.webp} sizes="100vw" type="image/webp" />
+    <source media="(min-width:760px)" srcset={larga.jpeg} sizes="100vw" type="image/jpeg" />
+    <source srcset={mobile.webp} sizes="100vw" type="image/webp" />
+    <img
+      src={mobile.fallback}
+      srcset={mobile.jpeg}
+      sizes="100vw"
+      alt={fotos.faixa.alt}
+      width={mobile.width}
+      height={mobile.height}
+      loading="lazy"
+      decoding="async"
+    />
+  </picture>
+  <div class="art__text" aria-hidden="true">
+    <span class="art__outline">quinze</span>
+    <span class="art__script">anos</span>
+  </div>
+</section>

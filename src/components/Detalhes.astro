@@ -1,0 +1,45 @@
+---
+import { festa, weekdayTitulo } from "../data/festa";
+import { googleCalendarUrl } from "../lib/calendario";
+
+const dia = weekdayTitulo();
+---
+
+<section class="detalhes" id="detalhes">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="eyebrow eyebrow--pink">O grande dia</p>
+      <h2 class="display">Guarde a <em>data</em></h2>
+    </div>
+    <div class="cards">
+      <article class="card reveal">
+        <span class="card__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2"></rect><path d="M3.5 9.5h17M8 3v4M16 3v4"></path></svg>
+        </span>
+        <h3>Data</h3>
+        <p class="big">{dia.antes}{dia.depois && <span class="hy">-</span>}{dia.depois}</p>
+        <p>{festa.dataLabel}</p>
+      </article>
+      <article class="card card--dark reveal">
+        <span class="card__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"></circle><path d="M12 7.5V12l3 2"></path></svg>
+        </span>
+        <h3>Horário</h3>
+        <p class="big">{festa.horario}</p>
+        <p>{festa.horarioNota}</p>
+      </article>
+      <article class="card reveal">
+        <span class="card__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M9 3l3 3 3-3M9 3 5 5.5l1.5 4L9 8.5V21h6V8.5l2.5 1 1.5-4L15 3"></path></svg>
+        </span>
+        <h3>Traje</h3>
+        <p class="big">{festa.traje}</p>
+        <p>{festa.trajeNota}</p>
+      </article>
+    </div>
+    <div class="cal reveal">
+      <a class="btn btn--ghost" id="btn-gcal" href={googleCalendarUrl()} target="_blank" rel="noopener">Salvar no Google Agenda</a>
+      <a class="btn btn--ghost" id="btn-ics" href="/convite.ics" download="helena-15-anos.ics">Salvar no iPhone / Outlook</a>
+    </div>
+  </div>
+</section>

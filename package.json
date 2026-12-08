@@ -1,0 +1,29 @@
+{
+  "name": "helena-15",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Site da festa de 15 anos da Helena — 12/02/2027",
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Rafa-Gois/Helena-XV-Astro.git"
+  },
+  "license": "UNLICENSED",
+  "dependencies": {
+    "@astrojs/netlify": "^8.2.14",
+    "@netlify/blobs": "^11.1.12",
+    "astro": "^7.4.14"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.3"
+  }
+}

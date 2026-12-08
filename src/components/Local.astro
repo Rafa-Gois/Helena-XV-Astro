@@ -1,0 +1,33 @@
+---
+import { festa, linksLocal } from "../data/festa";
+---
+
+<section class="local stripes" id="local">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="eyebrow eyebrow--pink">Local</p>
+      <h2 class="display">{festa.local.nome}</h2>
+      <p class="addr">
+        {festa.local.endereco}<br />{festa.local.cidade}
+      </p>
+    </div>
+    <div class="map reveal">
+      <iframe
+        id="map"
+        title={`Mapa do ${festa.local.nome}`}
+        src={linksLocal.mapa}
+        referrerpolicy="no-referrer-when-downgrade"
+        allowfullscreen></iframe>
+    </div>
+    <div class="map-btns reveal">
+      <a class="btn btn--pink" id="btn-gmaps" href={linksLocal.google} target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-6.2-6.5-11.2a6.5 6.5 0 1 1 13 0C18.5 14.8 12 21 12 21z"></path><circle cx="12" cy="9.8" r="2.3"></circle></svg>
+        Abrir no Google Maps
+      </a>
+      <a class="btn btn--dark" id="btn-waze" href={linksLocal.waze} target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14.5c-1-1-1.2-3-.6-4.5C4.6 6.6 8 4.5 12 4.5c4.8 0 8.5 3.3 8.5 7.5 0 3.7-3 6.5-6.8 6.8H10c-1.4 0-2.4-.6-3-1.5"></path><circle cx="8.5" cy="19" r="1.6"></circle><circle cx="15.5" cy="19" r="1.6"></circle><circle cx="10" cy="10.5" r=".6"></circle><circle cx="15" cy="10.5" r=".6"></circle><path d="M10.2 13.3c.9.9 2.7.9 3.6 0"></path></svg>
+        Abrir no Waze
+      </a>
+    </div>
+  </div>
+</section>

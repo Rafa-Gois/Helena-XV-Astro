@@ -1,0 +1,48 @@
+---
+import { festa } from "../data/festa";
+
+const temChave = festa.pix.chave.trim().length > 0;
+const temBanco = festa.pix.banco.trim().length > 0;
+---
+
+<section class="presentes stripes" id="presentes">
+  <div class="wrap narrow">
+    <div class="sec-head reveal">
+      <p class="eyebrow eyebrow--pink">Presentes</p>
+      <h2 class="display">Um <em>mimo</em><br />para a {festa.nome}</h2>
+      <p class="lead">Sua presença é o nosso maior presente. Se quiser presentear, deixamos aqui o Pix.</p>
+    </div>
+    <div class="pix reveal">
+      <div class="pix__badge">PIX</div>
+      <dl>
+        <dt>Chave Pix</dt>
+        <dd class="pix__key">
+          {temChave ? festa.pix.chave : <span class="placeholder">[ CHAVE PIX — a preencher ]</span>}
+        </dd>
+        <dt>Recebedor</dt>
+        <dd>
+          {
+            festa.pix.recebedor.trim()
+              ? festa.pix.recebedor
+              : <span class="placeholder">[ RECEBEDOR — a preencher ]</span>
+          }
+        </dd>
+        {
+          temBanco && (
+            <>
+              <dt class="pix__banco-row">Banco</dt>
+              <dd class="pix__banco-row">{festa.pix.banco}</dd>
+            </>
+          )
+        }
+      </dl>
+      <button class="btn btn--pink btn--block" id="btn-copy" type="button" disabled={!temChave} data-chave={festa.pix.chave}>
+        {temChave ? "Copiar chave Pix" : "Chave Pix em breve"}
+      </button>
+      <p class="pix__toast" role="status" aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+<script>
+  import "../scripts/pix";
+</script>

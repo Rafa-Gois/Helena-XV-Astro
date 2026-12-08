@@ -1,0 +1,32 @@
+---
+import { festa, weekdayLong } from "../data/festa";
+import { fotos } from "../data/fotos";
+import Foto from "./Foto.astro";
+---
+
+<header class="hero" id="topo">
+  <Foto
+    class="hero__img"
+    src={fotos.capa.src}
+    alt={fotos.capa.alt}
+    widths={[640, 960]}
+    sizes="(min-width: 1000px) 54vw, 100vw"
+    loading="eager"
+    fetchpriority="high"
+  />
+  <div class="hero__veil"></div>
+  <div class="sparkles" aria-hidden="true"></div>
+  <div class="hero__content">
+    <p class="eyebrow">Você é nosso convidado</p>
+    <h1 class="hero__name">{festa.nome}</h1>
+    <p class="hero__xv"><span class="line"></span>XV<span class="line"></span></p>
+    <p class="hero__date">
+      <span>{weekdayLong} · {festa.dataLabel}</span>
+      <span class="hero__time">{festa.horario}</span>
+    </p>
+  </div>
+  <a href="#convite" class="scroll-cue" aria-label="Rolar para o convite"><span></span></a>
+</header>
+<script>
+  import "../scripts/sparkles";
+</script>

@@ -1,0 +1,19 @@
+---
+import { festa } from "../data/festa";
+---
+
+<section class="countdown" id="contagem" data-contagem={festa.dataISO}>
+  <div class="wrap reveal">
+    <p class="eyebrow eyebrow--gold">Faltam</p>
+    <div class="cd" role="timer" aria-live="off">
+      <div class="cd__item"><b data-cd="d">--</b><span>dias</span></div>
+      <div class="cd__item"><b data-cd="h">--</b><span>horas</span></div>
+      <div class="cd__item"><b data-cd="m">--</b><span>min</span></div>
+      <div class="cd__item"><b data-cd="s">--</b><span>seg</span></div>
+    </div>
+    <p class="cd__done" hidden>Hoje é o grande dia ✦</p>
+  </div>
+</section>
+<script>
+  import "../scripts/contagem";
+</script>

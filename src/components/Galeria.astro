@@ -1,0 +1,27 @@
+---
+import { fotos } from "../data/fotos";
+import Foto from "./Foto.astro";
+---
+
+<section class="galeria" id="galeria">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="eyebrow eyebrow--gold">Galeria</p>
+      <h2 class="display light">Momentos <em>Helena</em></h2>
+    </div>
+    <div class="grid">
+      {
+        fotos.galeria.map((foto) => (
+          <figure class:list={["reveal", ...foto.className.split(" ")]}>
+            <Foto
+              src={foto.src}
+              alt={foto.alt}
+              widths={[480, 800]}
+              sizes="(min-width: 760px) 34vw, 50vw"
+            />
+          </figure>
+        ))
+      }
+    </div>
+  </div>
+</section>

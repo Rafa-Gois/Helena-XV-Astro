@@ -1,0 +1,11 @@
+---
+import { confirmacaoFormatada, festa } from "../data/festa";
+---
+
+<section class="rsvp" id="confirmacao">
+  <div class="wrap narrow reveal">
+    <p class="eyebrow eyebrow--gold">Confirmação de presença</p>
+    <p class="rsvp__text">{festa.confirmacao.texto}</p>
+    <p class="rsvp__date"><span>até</span> {confirmacaoFormatada()}</p>
+  </div>
+</section>
